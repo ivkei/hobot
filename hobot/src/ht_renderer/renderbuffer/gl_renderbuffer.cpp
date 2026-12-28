@@ -5,6 +5,7 @@
 
 #include<memory>
 #include<string.h>
+#include<string.h>
 
 //DEBUG
 #include<ht_renderer/renderable/renderable.h>
@@ -81,6 +82,8 @@ void RenderBuffer::SetLayout(const std::vector<LayoutElement>& layout, unsigned 
 
   vboLayout.SetOffset(offset);
 
+  HT_LOG_ASSERT(vboLayout.GetStride() == sizeof(VertexData), "Stride isn't the right size!");
+
   _pImpl->vao.AddLayout(vboLayout);
 }
 
@@ -102,21 +105,11 @@ void RenderBuffer::Submit(){
 
   //Ibo
   if (_pImpl->ibo.size() > _pImpl->maxIboSize){
-    GLCall(glBufferData(GL_ELEMENT_ARRAY_BUFFER, _pImpl->ibo.size()*2, nullptr, _pImpl->bufferType));
-    _pImpl->maxIboSize = _pImpl->ibo.size()*2;
+    GLCall(glBufferData(GL_ELEMENT_ARRAY_BUFFER, _pImpl->ibo.size()*sizeof(unsigned int)*2, nullptr, _pImpl->bufferType));
+    _pImpl->maxIboSize = _pImpl->ibo.size()*sizeof(unsigned int)*2;
   }
 
-  GLCall(glBufferSubData(GL_ELEMENT_ARRAY_BUFFER, 0, _pImpl->ibo.size(), _pImpl->ibo.data()));
-
-  //DEBUG
-  //for (int i = 0; i < _pImpl->vbo.size()/sizeof(VertexData); i++){
-  //  VertexData data = *(VertexData*)(_pImpl->vbo.data()+i*sizeof(VertexData));
-  //  HT_LOG_INFO(data.pos, " ", data.col);
-  //}
-
-  //for (int i = 0; i < _pImpl->ibo.size(); i++){
-  //  HT_LOG_INFO(_pImpl->ibo[i]);
-  //}
+  GLCall(glBufferSubData(GL_ELEMENT_ARRAY_BUFFER, 0, _pImpl->ibo.size()*sizeof(unsigned int), _pImpl->ibo.data()));
 }
 
 void RenderBuffer::Bind() const{

@@ -65,24 +65,6 @@ void NotesApp::Run(){
     //}
     //TODO: why so little FPS (maybe this loop issues)?
 
-    hobot::Trig trig{{-0.5f, -0.25f}, {0.0f, 0.5f}, {0.5f, -0.25f}, {0, 1, 1, 1}, {1, 0, 1, 1}, {1, 1, 0, 1}};
-    renderer.Submit(trig.VertexData(), trig.IndexData());
-    //TODO: Why doesn't this work?????????????????????????????????????????????????????????
-    //TODO: clear all DEBUGs
-
-    auto vData = trig.VertexData();
-    auto iData = trig.IndexData();
-
-    HT_LOG_INFO("===Indices===");
-    for (auto i : iData){
-      HT_LOG_INFO(i);
-    }
-
-    HT_LOG_INFO("===Vertices===");
-    for (auto i : vData){
-      HT_LOG_INFO(i.pos, " ", i.col);
-    }
-
     renderer.Render();
     _pWindow->PollEvents();
     _pWindow->SwapBuffers();
