@@ -29,7 +29,7 @@ void App::Run(){
   auto lastFrame = cnow();
   float deltaSeconds;
 
-  renderer.Shaders(RES_DIR "shaders/vert.glsl", RES_DIR "shaders/frag.glsl", true, true, true);
+  renderer.Shaders(RES_DIR "shaders/vert.glsl", RES_DIR "shaders/frag.glsl", true, true);
 
   //Interpolate c = e^ia with a ranging from 0 to 2pi
   float timer = 0;
@@ -81,7 +81,8 @@ void App::Run(){
     renderer.Uniform("uR", R);
 
     //Fullscreen quad
-    renderer.Quad({-1, -1}, {2, 2}, {0, 0, 0, 1}); //Color doesnt atter
+    hobot::Quad screenQuad{{-1, -1}, {2, 2}, {0, 0, 0, 1}};
+    renderer.Submit(screenQuad.VertexData(), screenQuad.IndexData());
 
     renderer.Render();
     _pWindow->PollEvents();

@@ -26,6 +26,17 @@ void NotesApp::Run(){
   //Shader
   renderer.Shaders(RES_DIR"/shaders/lightvert.glsl", RES_DIR"/shaders/lightfrag.glsl", true, true);
 
+  //Quads
+  std::vector<hobot::Quad> quads;
+  srand(0);
+  const float SQ_WIDTH = 256.0f;
+  const float CL_WIDTH = 2.0f/SQ_WIDTH;
+  for (float i = -SQ_WIDTH; i < SQ_WIDTH/2.0f; i++){
+    for (float j = -SQ_WIDTH; j < SQ_WIDTH/2.0f; j++){
+      quads.emplace_back(hobot::Quad{{2.0f*i/SQ_WIDTH+CL_WIDTH/2.0f, 2.0f*j/SQ_WIDTH+CL_WIDTH/2}, {CL_WIDTH, CL_WIDTH}, {rand() % 100 / 120.0f, 0, rand() % 100 / 120.0f, 1}});
+    }
+  }
+
   //FPS
   float fpsTimer = 0;
   int frames = 0;
@@ -54,16 +65,9 @@ void NotesApp::Run(){
 
     renderer.Clear({0.1f, 0.1f, 0.1f, 1.0f});
 
-    //srand(0);
-    //const float SQ_WIDTH = 256.0f;
-    //const float CL_WIDTH = 2.0f/SQ_WIDTH;
-    //for (float i = -SQ_WIDTH; i < SQ_WIDTH/2.0f; i++){
-    //  for (float j = -SQ_WIDTH; j < SQ_WIDTH/2.0f; j++){
-    //    hobot::Quad quad{{2.0f*i/SQ_WIDTH+CL_WIDTH/2.0f, 2.0f*j/SQ_WIDTH+CL_WIDTH/2}, {CL_WIDTH, CL_WIDTH}, {rand() % 100 / 120.0f, 0, rand() % 100 / 120.0f, 1}};
-    //    renderer.Submit(quad.VertexData(), quad.IndexData()); //TODO: return types optimize
-    //  }
-    //}
-    //TODO: why so little FPS (maybe this loop issues)?
+    for (int i = 0; i < quads.size(); i++){
+      renderer.Submit(quads[i].VertexData(), quads[i].IndexData());
+    }
 
     renderer.Render();
     _pWindow->PollEvents();

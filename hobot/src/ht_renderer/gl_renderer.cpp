@@ -135,8 +135,6 @@ void Renderer::Render() const{
   _pImpl->renderBuffer.Submit();
 
   GLCall(glDrawElements(GL_TRIANGLES, _pImpl->indices, GL_UNSIGNED_INT, NULL));
-  
-  HT_LOG_INFO("Indices count: ", _pImpl->indices);
 
   //Next batch
   _pImpl->renderBuffer.Clear();

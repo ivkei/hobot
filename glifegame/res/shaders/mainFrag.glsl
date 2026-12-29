@@ -39,8 +39,8 @@ void Dead(ivec2 pos){
 //const int NEIGHBOR = 3;
 //const int SURVIVALCOUNT = 2;
 //const int SURVIVAL[2] = int[](2, 3);
-//const int BIRTHCOUNT = 1;
-//const int BIRTH[] = int[](3);
+//const int BIRTHCOUNT = 2;
+//const int BIRTH[] = int[](3,3); //Otherwise, glsl compiler yaps about indices
 
 //Cubinder
 //const bool BSNOTATION = true;
@@ -50,7 +50,7 @@ void Dead(ivec2 pos){
 //const int BIRTHCOUNT = 5;
 //const int BIRTH[] = int[](3, 5, 6, 7, 8);
 
-//River flow
+//River flow (BORING)
 //const bool BSNOTATION = true;
 //const int NEIGHBOR = 3;
 //const int SURVIVALCOUNT = 5;
@@ -58,7 +58,7 @@ void Dead(ivec2 pos){
 //const int BIRTHCOUNT = 4;
 //const int BIRTH[] = int[](3, 6, 7, 8);
 
-//Evaporation
+//Evaporation (BORING)
 //const bool BSNOTATION = true;
 //const int NEIGHBOR = 3;
 //const int SURVIVALCOUNT = 5;
@@ -71,8 +71,8 @@ void Dead(ivec2 pos){
 //const int NEIGHBOR = 3;
 //const int SURVIVALCOUNT = 5;
 //const int SURVIVAL[] = int[](4, 5, 6, 7, 8);
-//const int BIRTHCOUNT = 1;
-//const int BIRTH[] = int[](3);
+//const int BIRTHCOUNT = 2;
+//const int BIRTH[] = int[](3, 3); //Otherwise glsl compiler yaps about indices
 
 //Blobs
 //const bool BSNOTATION = false;
@@ -83,12 +83,12 @@ void Dead(ivec2 pos){
 //const int BIRTH[] = int[](34, 45);
 
 //Rockets
-const bool BSNOTATION = false;
-const int NEIGHBOR = 5;
-const int SURVIVALCOUNT = 2;
-const int SURVIVAL[] = int[](4, 4);
-const int BIRTHCOUNT = 2;
-const int BIRTH[] = int[](4, 4);
+//const bool BSNOTATION = false;
+//const int NEIGHBOR = 5;
+//const int SURVIVALCOUNT = 2;
+//const int SURVIVAL[] = int[](4, 4);
+//const int BIRTHCOUNT = 2;
+//const int BIRTH[] = int[](4, 4);
 
 //Islands
 //const bool BSNOTATION = false;
@@ -97,6 +97,14 @@ const int BIRTH[] = int[](4, 4);
 //const int SURVIVAL[] = int[](41, 119);
 //const int BIRTHCOUNT = 2;
 //const int BIRTH[] = int[](4, 5);
+
+//3D Extermination (2nd best)
+//const bool BSNOTATION = false;
+//const int NEIGHBOR = 17;
+//const int SURVIVALCOUNT = 2;
+//const int SURVIVAL[] = int[](75, 100);
+//const int BIRTHCOUNT = 2;
+//const int BIRTH[] = int[](50, 63);
 
 int NeighborCount(ivec2 pos){
   int count = 0;

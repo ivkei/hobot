@@ -4,7 +4,7 @@ configurations
 {
   "Debug"
 }
-targetdir("../build/bin/")
+targetdir("../build/%{cfg.buildcfg}/bin/")
 objdir("../build/bin-int/")
 cppdialect "C++23"
 
@@ -16,12 +16,7 @@ project "julia"
   staticruntime "On"
 
   absCompileTimeRes = path.getabsolute("res/")
-  relRunTimeRes = path.getrelative("../build/bin/", "../build/res/") -- Relative to binary
-
-  files
-  {
-    "src/**.cpp",
-  }
+  relRunTimeRes = path.getrelative("../build/%{cfg.buildcfg}/bin/", "../build/%{cfg.buildcfg}/res/") -- Relative to binary
 
   defines
   {
@@ -29,7 +24,12 @@ project "julia"
   }
 
   postbuildcommands{
-    "{COPYDIR} \"" .. absCompileTimeRes .. "\" \"" .. "../build/" .. "\""
+    "{COPYDIR} \"" .. absCompileTimeRes .. "\" \"" .. "../build/%{cfg.buildcfg}/" .. "\""
+  }
+
+  files
+  {
+    "src/**.cpp",
   }
 
   links

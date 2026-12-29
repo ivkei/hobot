@@ -5,7 +5,7 @@ configurations
   "Debug",
   "Release"
 }
-targetdir("../build/bin/")
+targetdir("../build/%{cfg.buildcfg}/bin/")
 objdir("../build/bin-int/")
 cppdialect "C++23"
 
@@ -22,15 +22,15 @@ project "glifegame"
   }
 
   absCompileTimeRes = path.getabsolute("res/")
-  relRunTimeRes = path.getrelative("../build/bin/", "../build/res/") -- Relative to binary
+  relRunTimeRes = path.getrelative("../build/%{cfg.buildcfg}/bin/", "../build/%{cfg.buildcfg}/res/") -- Relative to binary
 
   defines
   {
     "RES_DIR=\"" .. relRunTimeRes .. "/\"",
   }
 
-  postbuildcommands{
-    "{COPYDIR} \"" .. absCompileTimeRes .. "\" \"" .. "../build/" .. "\""
+  prebuildcommands{
+    "{COPYDIR} \"" .. absCompileTimeRes .. "\" \"" .. "../build/%{cfg.buildcfg}/" .. "\""
   }
 
   links

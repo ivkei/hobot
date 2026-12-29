@@ -62,13 +62,13 @@ Game::Game(const hobot::Renderer& renderer)
   //_objects.emplace_back(Object{{0, 0}, pos3/5, 1, 0.01f, {0, 0, 1, 1}});
 
   //Chaos 3
-  //_logic.SetGravity(0.1f); //So that fits on the screen better
-  //hobot::Vec2 pos1 = hobot::Vec2{1,  0};
-  //hobot::Vec2 pos2 = hobot::Vec2{-1.0f/2.0f, std::sqrt(3)/2.0f};
-  //hobot::Vec2 pos3 = hobot::Vec2{-1.0f/2.0f, -std::sqrt(3)/2.0f};
-  //_objects.emplace_back(Object{{0, 0}, pos1/5+hobot::Vec2(0.1f, 0.5f), 3, 0.01f, {1, 0, 0, 1}});
-  //_objects.emplace_back(Object{{0, 0}, pos2/5+hobot::Vec2{-0.1f, 0.2f}, 4, 0.01f, {0, 1, 0, 1}});
-  //_objects.emplace_back(Object{{0, 0}, pos3/5, 5, 0.01f, {0, 0, 1, 1}});
+  _logic.SetGravity(0.1f); //So that fits on the screen better
+  hobot::Vec2 pos1 = hobot::Vec2{1,  0};
+  hobot::Vec2 pos2 = hobot::Vec2{-1.0f/2.0f, std::sqrt(3)/2.0f};
+  hobot::Vec2 pos3 = hobot::Vec2{-1.0f/2.0f, -std::sqrt(3)/2.0f};
+  _objects.emplace_back(Object{{0, 0}, pos1/5+hobot::Vec2(0.1f, 0.5f), 3, 0.01f, {1, 0, 0, 1}});
+  _objects.emplace_back(Object{{0, 0}, pos2/5+hobot::Vec2{-0.1f, 0.2f}, 4, 0.01f, {0, 1, 0, 1}});
+  _objects.emplace_back(Object{{0, 0}, pos3/5, 5, 0.01f, {0, 0, 1, 1}});
 
   //_logic.SetGravity(0.01f);
   //hobot::Vec2 pos1 = hobot::Vec2{0, 0.4f}/10;
@@ -84,15 +84,15 @@ Game::Game(const hobot::Renderer& renderer)
   //_objects.emplace_back(Object{{3, 0}, {0, -0.5}, 1, 0.01f, {0.15f, 0.2f, 0.7f, 1}});
 
   //Lots
-  _logic.SetGravity(0.01f);
-  int D = 12;
-  for (int i = -D/2; i <= D/2; i++){
-    for (int j = -D/2; j <= D/2; j++){
-      hobot::Vec2 pos = {2.0f*i/(float)D, 2.0f*j/(float)D};
-      hobot::Vec4 color = {pos.x, pos.y, 1, 1};
-      _objects.emplace_back(Object{{0, 0}, pos, 1, 0.01f, color});
-    }
-  }
+  //_logic.SetGravity(0.01f);
+  //int D = 12;
+  //for (int i = -D/2; i <= D/2; i++){
+  //  for (int j = -D/2; j <= D/2; j++){
+  //    hobot::Vec2 pos = {2.0f*i/(float)D, 2.0f*j/(float)D};
+  //    hobot::Vec4 color = {pos.x, pos.y, 1, 1};
+  //    _objects.emplace_back(Object{{0, 0}, pos, 1, 0.01f, color});
+  //  }
+  //}
 }
 
 void Game::OnUpdate(float deltaSeconds){

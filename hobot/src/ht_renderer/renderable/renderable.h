@@ -18,8 +18,6 @@ struct VertexData{
 };
 
 struct Quad{
-  Quad(hobot::Vec2 pos, hobot::Vec2 dim, hobot::Vec4 color = hobot::Vec4(1));
-
   hobot::Vec2 pos0;
   hobot::Vec2 pos1;
   hobot::Vec2 pos2;
@@ -32,6 +30,10 @@ struct Quad{
 
   std::vector<VertexData> VertexData();
   std::vector<unsigned int> IndexData();
+
+  Quad(hobot::Vec2 pos, hobot::Vec2 dim, hobot::Vec4 color = hobot::Vec4(1));
+  Quad(hobot::Vec2 pos0, hobot::Vec2 pos1, hobot::Vec2 pos2, hobot::Vec2 pos3,
+       hobot::Vec4 col0, hobot::Vec4 col1, hobot::Vec4 col2, hobot::Vec4 col3);
 };
 
 struct Trig{

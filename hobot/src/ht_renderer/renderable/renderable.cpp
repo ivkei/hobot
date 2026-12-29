@@ -9,6 +9,12 @@ Quad::Quad(hobot::Vec2 pos, hobot::Vec2 dim, hobot::Vec4 color)
   col0(color), col1(color), col2(color), col3(color){
 }
 
+Quad::Quad(hobot::Vec2 pos0, hobot::Vec2 pos1, hobot::Vec2 pos2, hobot::Vec2 pos3,
+       hobot::Vec4 col0, hobot::Vec4 col1, hobot::Vec4 col2, hobot::Vec4 col3)
+: pos0(pos0), pos1(pos1), pos2(pos2), pos3(pos3),
+  col0(col0), col1(col1), col2(col2), col3(col3){
+}
+
 std::vector<VertexData> Quad::VertexData(){
   std::vector<class VertexData> data;
 
@@ -39,30 +45,25 @@ std::vector<unsigned int> Trig::IndexData(){
 }
 
 std::vector<VertexData> Reg::VertexData(){
-
   std::vector<class VertexData> data;
+
+  for (int i = 0; i < nVert; i++){
+    float theta = ((float)i/(float)nVert)*2.0f*PI<float>() + rotation;
+    hobot::Vec2 p{cent.x+std::cos(theta)*inrad,cent.y+std::sin(theta)*inrad};
+
+    data.emplace_back(p, circCol);
+  }
 
   data.emplace_back(cent, centCol);
 
-  for (int i = 0; i < nVert; i++){
-    float angle1 = ((float)i/(float)nVert)*2.0f*PI<float>() + (rotation);
-    float angle2 = ((float)(i+1)/(float)nVert)*2.0f*PI<float>() + (rotation);
-    hobot::Vec2 p1{cent.x+std::cos(angle1)*inrad,cent.y+std::sin(angle1)*inrad},
-                p2{cent.x+std::cos(angle2)*inrad,cent.y+std::sin(angle2)*inrad};
-
-    data.emplace_back(p1, circCol);
-    data.emplace_back(p2, circCol);
-  }
-
   return data;
-
 }
 
 std::vector<unsigned int> Reg::IndexData(){
   std::vector<unsigned int> data;
 
-  for (int i = 1; i <= nVert; i++){
-    data.push_back(0);
+  for (int i = 0; i < nVert; i++){
+    data.push_back(nVert);
     data.push_back(i);
     data.push_back((i+1)%nVert);
   }

@@ -14,7 +14,7 @@ static const hobot::Vec4 COLORDEAD = {0.1f, 0.1f, 0.1f, 1.0f};
 static const int STARTINGPOPULATION = 40;
 
 float Game::FixedInterval(){
-  return 1.0f/165.0f;
+  return 1.0f/120.0f;
   //return 0.1f;
 }
 
@@ -27,7 +27,7 @@ Game::Game(const hobot::Renderer& renderer)
 
   //Populate
   _renderer.ClearTexture("1", {0.93434f, 0.912412f, 0.123422f, 1.0f});
-  renderer.Shaders(RES_DIR"shaders/vert.glsl", RES_DIR"shaders/populateFrag.glsl", true, true, hobot::Renderer::Pipeline::Fixed);
+  renderer.Shaders(RES_DIR"shaders/vert.glsl", RES_DIR"shaders/populateFrag.glsl", true, true);
   renderer.BindTexture("1", 0, true);
   renderer.Uniform("uTexture", 0);
   _renderer.Uniform("uWidth", WIDTH);
@@ -37,11 +37,12 @@ Game::Game(const hobot::Renderer& renderer)
   _renderer.Uniform("uPopulation", STARTINGPOPULATION);
   _renderer.Uniform("uSeed", (int)time(NULL));
   renderer.Clear();
-  renderer.Quad({-1, -1}, {2, 2});
+  hobot::Quad screenQuad{hobot::Vec2{-1, -1}, hobot::Vec2{2, 2}};
+  renderer.Submit(screenQuad.VertexData(), screenQuad.IndexData());
   renderer.Render();
 
   //Shaders
-  renderer.Shaders(RES_DIR"shaders/vert.glsl", RES_DIR"shaders/mainFrag.glsl", true, true, hobot::Renderer::Pipeline::Fixed);
+  renderer.Shaders(RES_DIR"shaders/vert.glsl", RES_DIR"shaders/mainFrag.glsl", true, true);
 
   //Set uniforms
   _renderer.Uniform("uTextureBack", 0);
@@ -68,8 +69,8 @@ void Game::OnFixedUpdate(float deltaSeconds){
 
   _renderer.Clear();
 
-  //Fullscreen quad (color doesnt matter)
-  _renderer.Quad({-1, -1}, {2, 2}, {1, 0, 1, 1});
+  hobot::Quad screenQuad{hobot::Vec2{-1, -1}, hobot::Vec2{2, 2}};
+  _renderer.Submit(screenQuad.VertexData(), screenQuad.IndexData());
 
   _renderer.Render();
   _toSwapBuffers = true;

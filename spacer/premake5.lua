@@ -7,7 +7,7 @@ configurations
   "Dist"
 }
 targetdir("../build/%{cfg.buildcfg}/bin/")
-objdir("../build/bin-int/") -- Already have cfg distinction
+objdir("../build/bin-int/")
 cppdialect "C++23"
 
 include "../hobot/"

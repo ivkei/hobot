@@ -13,6 +13,8 @@ void Logic::Execute(std::vector<Object>& objects, float correction){
       float iD = 1.0f/(hobot::Abs(dment)+1e-10); //Avoid division by 0
 
       objects[i].vel += iD*_gravity*hobot::Norm(dment)*0.015f*objects[j].mass;
+
+      //TODO: JUST REDO THIS, please
     }
   }
 

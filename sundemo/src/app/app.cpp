@@ -48,9 +48,11 @@ void App::Run(){
       auto pos = hobot::Vec2((rand() % 100000), (rand() % 100000)) + 50*move*vel*(float)(rand() % 100 + 1);
       pos.x = ((int)pos.x % 100000)/50000.0f-1.0f;
       pos.y = ((int)pos.y % 100000)/50000.0f-1.0f;
-      renderer.Reg(pos, 0.005f, (rand() % 7) + 4, {1,1,1,1});
+      hobot::Reg starReg{pos, 0.005f, (rand() % 7) + 4, {1,1,1,1}, {1,1,1,1}, 0};
+      renderer.Submit(starReg.VertexData(), starReg.IndexData());
     }
-    renderer.Reg({0, 0}, 0.3f, 75, {1.0f, 0.8f, 0.5f, 1.0f}, {0.9f, 0.4f, 0.1f, 1.0f}); //Sun
+    hobot::Reg sunReg{{0, 0}, 0.3f, 75, {1.0f, 0.8f, 0.5f, 1.0f}, {0.9f, 0.4f, 0.1f, 1.0f}, 0};
+    renderer.Submit(sunReg.VertexData(), sunReg.IndexData());
 
     renderer.Render();
     _pWindow->PollEvents();

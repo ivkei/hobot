@@ -5,7 +5,7 @@ configurations
   "Debug",
   "Release"
 }
-targetdir("../build/bin/")
+targetdir("../build/%{cfg.buildcfg}/bin/")
 objdir("../build/bin-int/")
 cppdialect "C++23"
 

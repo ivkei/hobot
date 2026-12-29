@@ -13,9 +13,11 @@ void Render(const hobot::Renderer& renderer, const Field& field){
       pos.y += (fullDimensions.y - dimensions.y)/2.0f;
 
       if (field.GetAt(i, j)){
-        renderer.Quad(pos, dimensions, field.GetColorAlive());
+        hobot::Quad quad{pos, dimensions, field.GetColorAlive()};
+        renderer.Submit(quad.VertexData(), quad.IndexData());
       }else{
-        renderer.Quad(pos, dimensions, field.GetColorDead());
+        hobot::Quad quad{pos, dimensions, field.GetColorDead()};
+        renderer.Submit(quad.VertexData(), quad.IndexData());
       }
     }
   }
